@@ -75,14 +75,6 @@ DEFAULT_MAX_STEPS = 500
 DEFAULT_HISTORY_TURNS = 30           
 LOG_DIR = "logs/" + GAME
 DEFAULT_ROM = "game_envs/advent.z5"
-OPENAI_API_KEY = os.environ.get(
-    "OPENAI_API_KEY",
-    "your_key"
-)
-OPENAI_BASE_URL = os.environ.get(
-    "OPENAI_BASE_URL",
-    "your_url"
-)
 
 # ---------------- Prompts ----------------
 
@@ -206,10 +198,20 @@ def main():
     game_name = bindings.get("name", "zork1")
 
     # Init OpenAI client
-    if OPENAI_BASE_URL:
-        client = OpenAI(api_key=OPENAI_API_KEY, base_url=OPENAI_BASE_URL)
-    else:
-        client = OpenAI(api_key=OPENAI_API_KEY)
+    api_key = os.environ.get("OPENAI_API_KEY")
+    base_url = os.environ.get("OPENAI_BASE_URL")
+    from urllib.parse import urlsplit
+    if not api_key or not api_key.strip():
+        raise ValueError("Set OPENAI_API_KEY before making model requests.")
+    try:
+        endpoint = urlsplit(base_url or "")
+        trusted_url = (endpoint.scheme == "https" and endpoint.hostname
+                       and endpoint.username is None and endpoint.password is None)
+    except ValueError:
+        trusted_url = False
+    if not trusted_url:
+        raise ValueError("Set OPENAI_BASE_URL to a trusted HTTPS API endpoint.")
+    client = OpenAI(api_key=api_key, base_url=base_url)
 
     # Prepare log file
     Path(args.logdir).mkdir(parents=True, exist_ok=True)

@@ -45,6 +45,17 @@ def openai_client(api_key: str, base_url: str):
         from openai import OpenAI  # type: ignore
     except Exception as e:
         raise RuntimeError("openai package is required. Try: pip install openai") from e
+    from urllib.parse import urlsplit
+    if not api_key or not api_key.strip():
+        raise ValueError("Set OPENAI_API_KEY before making model requests.")
+    try:
+        endpoint = urlsplit(base_url or "")
+        trusted_url = (endpoint.scheme == "https" and endpoint.hostname
+                       and endpoint.username is None and endpoint.password is None)
+    except ValueError:
+        trusted_url = False
+    if not trusted_url:
+        raise ValueError("Set OPENAI_BASE_URL to a trusted HTTPS API endpoint.")
     return OpenAI(api_key=api_key, base_url=base_url)
 
 # ===================== System prompt and icons =====================
@@ -331,8 +342,8 @@ def main() -> None:
         default=f"/Users/xinzeli/Documents/mem_eval_game/jericho/generated_qa/advent/{DEFAULT_FOLDER}",
     )
     ap.add_argument("--model", default=os.environ.get("OPENAI_MODEL", "gpt-5.1"))
-    ap.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", "your_key"))
-    ap.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", "your_url"))
+    ap.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY"))
+    ap.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL"))
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--max-tokens", type=int, default=4096)
     ap.add_argument(

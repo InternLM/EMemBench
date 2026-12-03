@@ -42,9 +42,6 @@ BASE_SYSTEM = (
 )
 
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-5.1")
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "your_eky")  # <-- set env var
-OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "http://35.220.164.252:3888/v1")
-client = OpenAI(api_key=OPENAI_API_KEY, base_url=OPENAI_BASE_URL)
 
 # ---------- compatibility helpers ----------
 def safe_reset(env, seed=None):
@@ -471,6 +468,21 @@ def main():
     ap.add_argument("--save-frames", action="store_true", default=True)
     ap.add_argument("--history-turns", type=int, default=10, help="how many past user+assistant turns to include")
     args = ap.parse_args()
+    global client
+    api_key = os.environ.get("OPENAI_API_KEY")
+    base_url = os.environ.get("OPENAI_BASE_URL")
+    from urllib.parse import urlsplit
+    if not api_key or not api_key.strip():
+        raise ValueError("Set OPENAI_API_KEY before making model requests.")
+    try:
+        endpoint = urlsplit(base_url or "")
+        trusted_url = (endpoint.scheme == "https" and endpoint.hostname
+                       and endpoint.username is None and endpoint.password is None)
+    except ValueError:
+        trusted_url = False
+    if not trusted_url:
+        raise ValueError("Set OPENAI_BASE_URL to a trusted HTTPS API endpoint.")
+    client = OpenAI(api_key=api_key, base_url=base_url)
 
     env_name = "crafter"
     model_tag = re.sub(r"[^a-z0-9]+", "", OPENAI_MODEL.lower()) or "model"

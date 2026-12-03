@@ -138,8 +138,8 @@ The provided runners assume an **OpenAI-compatible chat API**.
 
 ```bash
 export OPENAI_API_KEY="YOUR_KEY"
-# Optional (if your code supports OpenAI-compatible endpoints):
-export OPENAI_BASE_URL="https://YOUR_ENDPOINT"
+# Set a trusted HTTPS OpenAI-compatible endpoint (include /v1 if needed):
+export OPENAI_BASE_URL="https://YOUR_ENDPOINT/v1"
 # Optional:
 export OPENAI_MODEL="gpt-5.1"
 ```
@@ -227,15 +227,31 @@ python run_visual_game_pipeline.py \
 - Crafter: https://github.com/danijar/crafter
 
 ## ✒️Citation
-```
-@misc{li2026emembenchinteractivebenchmarkingepisodic,
-      title={EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents}, 
-      author={Xinze Li and Ziyue Zhu and Siyuan Liu and Yubo Ma and Yuhang Zang and Yixin Cao and Aixin Sun},
-      year={2026},
-      eprint={2601.16690},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2601.16690}, 
+[ACL Anthology](https://aclanthology.org/2026.findings-emnlp.905/) · [BibTeX](https://aclanthology.org/2026.findings-emnlp.905.bib)
+
+```bibtex
+@inproceedings{li-etal-2026-emembench,
+    title = "{EM}em{B}ench: Interactive Benchmarking of Episodic Memory for {VLM} Agents",
+    author = "Li, Xinze  and
+      Zhu, Ziyue  and
+      Liu, Siyuan  and
+      Ma, Yubo  and
+      Zang, Yuhang  and
+      Cao, Yixin  and
+      Sun, Aixin",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Jessy  and
+      Elliott, Desmond",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-emnlp.905/",
+    doi = "10.18653/2026.findings-emnlp.905",
+    pages = "19163--19192",
+    ISBN = "979-8-89176-462-0"
 }
 ```
 
